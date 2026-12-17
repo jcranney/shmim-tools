@@ -12,6 +12,7 @@ use rand::RngExt;
 use rand::distr::Distribution;
 use rand::distr::StandardUniform;
 use risio::datatype::ComplexDouble;
+use risio::prelude::*;
 use risio::{
     Accessor, ShmImage,
     datatype::{ComplexFloat, DataType, IsioDataType},

@@ -4,10 +4,8 @@ use anyhow::Result;
 use clap::Parser;
 use glob::glob;
 use rich_rust::{r#box::*, prelude::*};
-use risio::{
-    Accessor, ShmImage,
-    datatype::{ComplexFloat, DataType, IsioDataType},
-};
+use risio::{datatype::{ComplexDouble, ComplexFloat, DataType, IsioDataType}, prelude::*};
+
 
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
@@ -190,10 +188,10 @@ fn extract_shmimfo(files: &[String], verbose: bool) -> ShmImfoVec {
             }
             continue;
         }
-        if let Ok(im) = ShmImage::<ComplexFloat>::open(&name) {
+        if let Ok(im) = ShmImage::<ComplexDouble>::open(&name) {
             shmimfos.v.push((&im).into());
             if verbose {
-                println!("Opened {name} as <ComplexFloat>");
+                println!("Opened {name} as <ComplexDouble>");
             }
             continue;
         }
